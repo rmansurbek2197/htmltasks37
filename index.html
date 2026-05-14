@@ -1,0 +1,71 @@
+<html>
+<head>
+	<title>FAQ Accordion</title>
+	<style>
+		.accordion {
+			background-color: #eee;
+			color: #444;
+			cursor: pointer;
+			padding: 18px;
+			width: 100%;
+			border: none;
+			text-align: left;
+			outline: none;
+			font-size: 15px;
+			transition: 0.4s;
+		}
+		
+		.active, .accordion:hover {
+			background-color: #ccc;
+		}
+		
+		.panel {
+			padding: 0 18px;
+			background-color: white;
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 0.2s ease-out;
+		}
+	</style>
+</head>
+<body>
+	<h2>FAQ Accordion</h2>
+	<button class="accordion">Savol 1: Nima uchun bizga murojaat qilish kerak?</button>
+	<div class="panel">
+		<p>Biz sizning savollaringizga javob berishga va sizga yordam berishga tayyormiz.</p>
+	</div>
+	<button class="accordion">Savol 2: Qanday qilib buyurtma berishim mumkin?</button>
+	<div class="panel">
+		<p>Siz bizning saytimizda buyurtma berish uchun "Buyurtma berish" tugmasini bosing va bizning operatorimiz sizga yordam beradi.</p>
+	</div>
+	<button class="accordion">Savol 3: To'lov qanday amalga oshiriladi?</button>
+	<div class="panel">
+		<p>To'lov bizning saytimizda kredit kartasi yoki bank transferi orqali amalga oshiriladi.</p>
+	</div>
+	<button class="accordion">Savol 4: Qanday qilib mahsulotni qaytarishim mumkin?</button>
+	<div class="panel">
+		<p>Siz mahsulotni 14 kun ichida qaytarish uchun bizning operatorimiz bilan bog'lanishingiz mumkin.</p>
+	</div>
+	<button class="accordion">Savol 5: Qanday qilib sizning saytingizdan foydalanishim mumkin?</button>
+	<div class="panel">
+		<p>Siz bizning saytimizda ro'yxatdan o'tishingiz va bizning mahsulotlarimizni ko'rib chiqishingiz mumkin.</p>
+	</div>
+	
+	<script>
+		var acc = document.getElementsByClassName("accordion");
+		var i;
+		
+		for (i = 0; i < acc.length; i++) {
+			acc[i].addEventListener("click", function() {
+				this.classList.toggle("active");
+				var panel = this.nextElementSibling;
+				if (panel.style.maxHeight) {
+					panel.style.maxHeight = null;
+				} else {
+					panel.style.maxHeight = panel.scrollHeight + "px";
+				} 
+			});
+		}
+	</script>
+</body>
+</html>
